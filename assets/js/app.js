@@ -162,11 +162,16 @@
     };
   }
 
+  // Номер урока может различаться в КТП и КТЖ.
+  function lessonOf(task) {
+    return typeof task.lesson === 'object' ? task.lesson[lang] : task.lesson;
+  }
+
   function taskList(subject, code) {
     var tasks = IZ.TASKS.filter(function (task) {
       return task.subject === subject.id && task.cls === code && task.langs.indexOf(lang) !== -1;
     }).sort(function (a, b) {
-      return a.lesson - b.lesson || a.slug.localeCompare(b.slug);
+      return lessonOf(a) - lessonOf(b) || a.slug.localeCompare(b.slug);
     });
 
     if (!tasks.length) {
@@ -176,13 +181,13 @@
     var html = '';
     var lesson = null;
     tasks.forEach(function (task) {
-      if (task.lesson !== lesson) {
+      if (lessonOf(task) !== lesson) {
         if (lesson !== null) html += '</ul>';
-        lesson = task.lesson;
+        lesson = lessonOf(task);
         html += '<h2>' + esc(t('lessonN', { n: lesson })) + '</h2><ul class="grid tiles">';
       }
       var url = ['tasks', task.subject, task.cls,
-        'lesson-' + ('00' + task.lesson).slice(-3), lang, task.slug, ''].join('/');
+        'lesson-' + ('00' + lessonOf(task)).slice(-3), lang, task.slug, ''].join('/');
       html += '<li><a class="tile" href="' + url + '">' +
         '<span class="tile-title">' + esc(task.title[lang]) + '</span>' +
         '<span class="tile-note">' + esc(IZ.i18n[lang].types[task.type] || '') + '</span></a></li>';

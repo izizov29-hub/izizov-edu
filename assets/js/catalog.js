@@ -22,9 +22,10 @@ IZ.subjects = [
  * { subject: 'physics', cls: '10-emn', lesson: 29, slug: 'quiz-01', type: 'quiz',
  *   title: { ru: '…', kz: '…' }, langs: ['ru', 'kz'] }
  * Папка задания: tasks/physics/10-emn/lesson-029/<язык>/quiz-01/
+ * Если номера по КТП (ru) и КТЖ (kz) различаются: lesson: { ru: 24, kz: 25 }
  */
 IZ.TASKS = [
-  { subject: 'physics', cls: '7', lesson: 24, slug: 'quiz-01', type: 'quiz',
+  { subject: 'physics', cls: '7', lesson: { ru: 24, kz: 25 }, slug: 'quiz-01', type: 'quiz',
     title: { ru: 'Деформация. Сила упругости. Закон Гука', kz: 'Деформация. Серпімділік күші. Гук заңы' },
     langs: ['ru', 'kz'] }
 ];

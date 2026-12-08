@@ -499,7 +499,9 @@
 
   function switchLang(next) {
     if (next === lang) return;
-    var page = new URL('../../' + next + '/' + task.slug + '/', location.href);
+    // translations нужен, когда номера уроков по КТП и КТЖ различаются.
+    var relative = (task.translations && task.translations[next]) || '../../' + next + '/' + task.slug + '/';
+    var page = new URL(relative, location.href);
     load(new URL('task.json', page).href).then(function (data) {
       task = data;
       lang = data.lang;
