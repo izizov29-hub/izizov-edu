@@ -27,5 +27,8 @@ IZ.subjects = [
 IZ.TASKS = [
   { subject: 'physics', cls: '7', lesson: { ru: 24, kz: 25 }, slug: 'quiz-01', type: 'quiz',
     title: { ru: 'Деформация. Сила упругости. Закон Гука', kz: 'Деформация. Серпімділік күші. Гук заңы' },
+    langs: ['ru', 'kz'] },
+  { subject: 'physics', cls: '7', lesson: { ru: 25, kz: 26 }, slug: 'lab-01', type: 'lab',
+    title: { ru: 'Лабораторная работа №4. Изучение упругих деформаций', kz: '№4 зертханалық жұмыс. Серпімді деформацияларды зерттеу' },
     langs: ['ru', 'kz'] }
 ];

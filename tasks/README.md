@@ -47,3 +47,56 @@ tasks/<предмет>/<класс>/lesson-<NNN>/<язык>/<задание>/ind
 Формулы пишутся между знаками `$`: `$F_{упр} = k \\cdot \\Delta l$`, дробь — `$\\frac{F}{\\Delta l}$` (в JSON обратная косая черта удваивается).
 
 `graph`: `xLabel`, `yLabel`, `xMax`, `yMax`, `xStep`, `yStep`, `alt` (описание), `series`: `[{label, points: [[x, y]]}]`.
+
+## Виртуальные лабораторные работы (IZIZOV EDU Lab)
+
+Адрес: `tasks/<предмет>/<класс>/lesson-<NNN>/<язык>/lab-<NN>/` — `index.html` и `lab.json`.
+
+| Файл | Что в нём |
+|---|---|
+| `assets/js/lab.js` | общий движок: теория, этапы, таблица, график, проверка, баллы, вывод, режимы, RU/KZ |
+| `assets/js/labs/<установка>.js` | приборы, физическая модель и столбцы таблицы одной установки |
+| `assets/css/lab.css` | стили лабораторий |
+| `assets/js/i18n.js` → `lab` | общие подписи; `lab.<установка>` — подписи приборов |
+| `lab.json` | содержание конкретной работы на одном языке |
+
+`index.html` берётся из готовой лаборатории того же языка. Порядок подключения: `i18n.js`, `catalog.js`, файл установки, `lab.js`.
+
+### lab.json
+
+| Поле | Назначение |
+|---|---|
+| `slug`, `lang`, `subject`, `cls`, `lesson`, `translations` | как в `task.json` |
+| `apparatus` | имя установки в `IZ.apparatus` |
+| `title`, `objectives`, `goal`, `equipment`, `theory`, `procedure` | методическая часть (цели — из КТП) |
+| `constant` | принятые постоянные, видны всегда |
+| `config` | числа модели; одинаковы в RU и KZ; `minTrials` — минимум опытов |
+| `criteria`, `gradeScale`, `steps` | критерии, дескрипторы, названия этапов |
+| `safety` | `question`, `options`, `correct`, `minimum` |
+| `plan` | `[{label, options, answer}]` |
+| `fields`, `columns`, `returnedQuestion` | подписи измеряемых величин и таблицы |
+| `graph` | `instruction`, `xLabel`, `yLabel`, `alt`, `fields` (`f`, `x`, `k`) |
+| `questions` | `numeric` (`answer`, `tolerance`, `unit`) или `single` (`options`, `answer`), плюс `explanation` |
+| `conclusion` | `task`, `hints` |
+
+Варианты в `safety`, `plan`, `questions` перемешиваются; номера верных ответов в RU и KZ должны совпадать.
+
+### Баллы
+
+Четыре этапа по 2 балла проверяются автоматически, вывод (2 балла) оценивает учитель. Всего 10. В зачёт идёт первая проверка этапа.
+
+### Новая установка
+
+Файл в `assets/js/labs/` регистрирует `IZ.apparatus.<имя>` (образец — `spring.js`):
+
+| Член | Назначение |
+|---|---|
+| `create(config)`, `unload(app)` | состояние приборов |
+| `mount(box, options)` | рисует установку; возвращает `{update, moving}` |
+| `fields`, `columns` | измеряемые величины; `expected()` даёт верное значение и допуск, `group` — за какой балл отвечает столбец |
+| `graph` | какие столбцы идут по осям `x` и `y` |
+| `coefficient` | столбец и истинное значение искомого коэффициента |
+| `blocked()`, `snapshot()` | когда нельзя записать опыт и что записывается |
+| `demoRow`, `demoColumns`, `demoCells`, `demoPoint`, `demoValues` | режим демонстрации |
+
+Движок рассчитан на зависимость вида y = k·x (прямая через начало координат): закон Гука, сила трения и сила давления, закон Ома, масса и объём. Для другой зависимости (например, период маятника) сначала расширяется `lab.js`.

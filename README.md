@@ -5,4 +5,4 @@
 
 **Сайт:** https://izizov29-hub.github.io/izizov-edu/
 
-Правила проекта — [CLAUDE.md](CLAUDE.md), структура заданий — [tasks/README.md](tasks/README.md).
+Правила проекта — [CLAUDE.md](CLAUDE.md), структура заданий и виртуальных лабораторий (IZIZOV EDU Lab) — [tasks/README.md](tasks/README.md).
