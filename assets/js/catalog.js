@@ -23,4 +23,8 @@ IZ.subjects = [
  *   title: { ru: '…', kz: '…' }, langs: ['ru', 'kz'] }
  * Папка задания: tasks/physics/10-emn/lesson-029/<язык>/quiz-01/
  */
-IZ.TASKS = [];
+IZ.TASKS = [
+  { subject: 'physics', cls: '7', lesson: 24, slug: 'quiz-01', type: 'quiz',
+    title: { ru: 'Деформация. Сила упругости. Закон Гука', kz: 'Деформация. Серпімділік күші. Гук заңы' },
+    langs: ['ru', 'kz'] }
+];
