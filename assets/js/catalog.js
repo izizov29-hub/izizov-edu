@@ -30,5 +30,8 @@ IZ.TASKS = [
     langs: ['ru', 'kz'] },
   { subject: 'physics', cls: '7', lesson: { ru: 25, kz: 26 }, slug: 'lab-01', type: 'lab',
     title: { ru: 'Лабораторная работа №4. Изучение упругих деформаций', kz: '№4 зертханалық жұмыс. Серпімді деформацияларды зерттеу' },
+    langs: ['ru', 'kz'] },
+  { subject: 'physics', cls: '7', lesson: { ru: 26, kz: 27 }, slug: 'sim-01', type: 'sim',
+    title: { ru: 'Сила трения. Интерактивная симуляция', kz: 'Үйкеліс күші. Интерактивті симуляция' },
     langs: ['ru', 'kz'] }
 ];

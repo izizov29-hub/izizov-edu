@@ -1,0 +1,157 @@
+/* IZIZOV EDU Simulator. Цвета и кнопки — из style.css, панели и переключатели — из engine.css и lab.css */
+#sim {
+  --c-W: #7b3fa0;
+  --c-N: #1b8fe0;
+  --c-F: #17803d;
+  --c-fr: #b3261e;
+  --c-R: #0b2a5b;
+}
+#sim [hidden] { display: none !important; }
+
+.sim-work { display: grid; gap: 1.25rem; margin-top: 1.25rem; align-items: start; }
+.sim-main, .sim-controls, .sim-graphs { min-width: 0; }
+.sim-work.is-full { overflow: auto; padding: 1rem; background: var(--bg); }
+
+/* Сцена */
+.sim-scene { margin: 0; border: 2px solid var(--border); border-radius: var(--radius); overflow: hidden; background: #fff; }
+.sim-scene svg { display: block; width: 100%; height: auto; }
+.vec line { stroke-width: 7; }
+.vec-R line { stroke-width: 9; }
+.vec-W line { stroke: var(--c-W); } .vec-W polygon { fill: var(--c-W); }
+.vec-N line { stroke: var(--c-N); } .vec-N polygon { fill: var(--c-N); }
+.vec-F line { stroke: var(--c-F); } .vec-F polygon { fill: var(--c-F); }
+.vec-fr line { stroke: var(--c-fr); } .vec-fr polygon { fill: var(--c-fr); }
+.vec-R line { stroke: var(--c-R); } .vec-R polygon { fill: var(--c-R); }
+.vlabel { font-size: 22px; font-weight: 800; paint-order: stroke; stroke: #fff; stroke-width: 6px; stroke-linejoin: round; }
+.vlabel-W { fill: var(--c-W); } .vlabel-N { fill: var(--c-N); } .vlabel-F { fill: var(--c-F); }
+.vlabel-fr { fill: var(--c-fr); } .vlabel-R { fill: var(--c-R); }
+.block-label { fill: var(--navy); font-size: 20px; font-weight: 800; paint-order: stroke; stroke: #fff; stroke-width: 5px; stroke-linejoin: round; }
+.ruler-label { fill: #fff; font-size: 18px; font-weight: 700; }
+.ruler-unit { fill: var(--navy); font-size: 16px; font-weight: 700; }
+.scale-label { fill: var(--navy); font-size: 18px; font-weight: 700; }
+
+/* Кнопки управления временем */
+.sim-bar { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin-top: .75rem; }
+.sim-bar .btn { min-width: 9rem; }
+.sim-speed { display: flex; align-items: center; gap: .5rem; color: var(--navy); font-weight: 700; }
+#play[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); }
+
+.sim-status {
+  min-height: 6.5em;
+  margin: .75rem 0;
+  padding: .75rem 1rem;
+  border-left: 6px solid var(--blue);
+  border-radius: 0 12px 12px 0;
+  background: var(--blue-soft);
+  color: var(--navy);
+  font-weight: 600;
+}
+
+/* Переключатели отображения */
+.sim-toggles { display: flex; flex-wrap: wrap; gap: .5rem; }
+.chip {
+  --c: var(--navy);
+  display: inline-flex; align-items: center; gap: .5rem;
+  min-height: 52px; padding: .3rem 1rem;
+  border: 2px solid var(--border); border-radius: 999px;
+  background: #fff; color: var(--navy);
+  font: inherit; font-weight: 800; cursor: pointer; touch-action: manipulation;
+}
+.chip i { flex: none; width: 1.15rem; height: 1.15rem; border: 3px solid var(--c); border-radius: 50%; background: var(--c); }
+.chip-name { color: var(--muted); font-weight: 600; }
+.chip[aria-pressed="false"] { opacity: .6; }
+.chip[aria-pressed="false"] i { background: transparent; }
+.chip[aria-pressed="true"] { border-color: var(--c); background: #f4f8fd; }
+.chip-W { --c: var(--c-W); } .chip-N { --c: var(--c-N); } .chip-F { --c: var(--c-F); }
+.chip-fr { --c: var(--c-fr); } .chip-R { --c: var(--c-R); }
+.chip-plain[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
+
+/* Показания */
+.sim-readouts { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: .5rem; margin: .75rem 0 0; }
+.sim-readouts > div { margin: 0; padding: .45rem .75rem; border: 2px solid var(--border); border-radius: 12px; }
+.sim-readouts dt { color: var(--muted); font-size: .85rem; font-weight: 600; }
+.sim-readouts dd { margin: 0; color: var(--navy); font-size: 1.15rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.sim-readouts .big dd { font-size: 1.5rem; }
+
+/* Параметры */
+.sim-controls { padding: 1rem; border: 2px solid var(--border); border-radius: var(--radius); }
+.sim-controls h2 { margin-bottom: .5rem; }
+.ctl-group { margin: 0 0 1rem; padding: 0; border: 0; min-width: 0; }
+.ctl-group legend { width: 100%; margin-bottom: .5rem; padding: 0 0 .25rem; border-bottom: 2px solid var(--border); color: var(--blue-dark); font-weight: 800; }
+.ctl { margin-bottom: .9rem; }
+.ctl > label { display: block; color: var(--navy); font-weight: 700; }
+.ctl select { width: 100%; }
+.ctl-head { display: flex; align-items: baseline; justify-content: space-between; gap: .5rem; }
+.ctl-head label { color: var(--navy); font-weight: 700; }
+.ctl-head output { flex: none; color: var(--navy); font-weight: 800; font-variant-numeric: tabular-nums; }
+.ctl-row { display: flex; align-items: center; gap: .5rem; }
+.ctl-row input { flex: 1; min-width: 0; min-height: 48px; accent-color: var(--blue-dark); }
+.ctl-switch { width: 100%; padding: .4rem 1rem; }
+.ctl input:disabled, .ctl-row .nudge:disabled { opacity: .4; cursor: default; }
+
+/* Графики */
+.sim-graphs h2 { margin-top: 0; }
+.sim-graphs .tabs { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: .75rem; }
+.plots { display: grid; gap: 1rem; }
+.plot { display: none; margin: 0; }
+.plot.is-active { display: block; }
+.plot figcaption { color: var(--navy); font-weight: 700; }
+.sim-graphs .graph { margin: 0; }
+.sim-graphs .graph svg { max-width: none; }
+.g-series { fill: none; stroke: var(--s); stroke-width: 4; stroke-linejoin: round; stroke-linecap: round; }
+.g-now { fill: var(--s); stroke: #fff; stroke-width: 2; }
+.c-v { --s: #0a67ad; } .c-a { --s: #c25e00; } .c-x { --s: #0d7a6e; }
+.c-F { --s: var(--c-F); } .c-fr { --s: var(--c-fr); } .c-R { --s: var(--c-R); }
+.plot-legend { display: flex; flex-wrap: wrap; gap: .1rem 1.25rem; margin: .2rem 0; padding: 0; list-style: none; font-weight: 700; }
+.plot-legend li { color: var(--s); }
+.plot-legend li::before { content: ""; display: inline-block; width: 1.4rem; height: 4px; margin-right: .4rem; vertical-align: middle; background: var(--s); }
+
+/* Методика */
+.formulas { margin: .25rem 0 1rem; padding: 0; list-style: none; }
+.formulas li { margin-bottom: .5rem; padding: .35rem .75rem; border-left: 4px solid var(--blue); background: var(--blue-soft); border-radius: 0 12px 12px 0; }
+.sim-block { margin-top: 2.5rem; }
+.tasks { padding-left: 1.5rem; }
+.tasks li { margin-bottom: 1.25rem; }
+.tasks .btn { margin-top: .25rem; }
+.sim-scenes { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin: 1rem 0 0; }
+.sim-scenes span { color: var(--navy); font-weight: 800; }
+.privacy { margin-top: 2rem; }
+
+/* Демонстрация на интерактивной доске */
+.sim-demo .sim-readouts dd { font-size: 1.7rem; }
+.sim-demo .sim-readouts .big dd { font-size: 2.1rem; }
+.sim-demo .sim-readouts dt { font-size: 1rem; }
+.sim-demo .btn, .sim-demo .chip { min-height: 64px; font-size: 1.2rem; }
+.sim-demo .sim-status { font-size: 1.25rem; }
+.sim-demo .vlabel { font-size: 24px; }
+
+@media (min-width: 1000px) {
+  .sim-work { grid-template-columns: minmax(0, 1.8fr) minmax(19rem, 1fr); }
+  .sim-graphs { grid-column: 1 / -1; }
+  .sim-graphs .tabs { display: none; }
+  .plots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .plot { display: block; }
+  .sim-controls { align-self: start; }
+}
+
+/* Узкие экраны: сцена и кнопки остаются на виду, пока меняют параметры. */
+@media (max-width: 999px) {
+  .sim-main { display: contents; }
+  .sim-top { position: sticky; top: 0; z-index: 5; padding: .5rem 0; background: var(--bg); }
+  .sim-bar .btn { min-width: 0; flex: 1 1 6.5rem; padding-left: .75rem; padding-right: .75rem; }
+  .sim-speed span { display: none; }
+  .sim-graphs .graph text { font-size: 21px; }
+}
+@media (max-width: 560px) {
+  .chip-name { display: none; }
+  .sim-graphs .graph text { font-size: 26px; }
+  .vlabel { font-size: 25px; }
+  .scale-label, .ruler-label { font-size: 23px; }
+  .ruler-unit { font-size: 20px; }
+  .block-label { font-size: 23px; }
+  .sim-status { min-height: 9em; }
+  .sim-demo .sim-top { position: static; }
+}
+@media (max-height: 560px) {
+  .sim-top { position: static; }
+}
