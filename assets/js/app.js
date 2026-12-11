@@ -175,6 +175,7 @@
     });
 
     if (!tasks.length) {
+      if (gameGroups(subject, code).length) return '';
       return '<div class="empty"><h2>' + esc(t('emptyTitle')) + '</h2><p>' + esc(t('emptyText')) + '</p></div>';
     }
 
@@ -195,6 +196,28 @@
     return html + '</ul>';
   }
 
+  // Учебные игры (IZIZOV Games): отдельные от уроков КТП, сгруппированы по темам.
+  function gameGroups(subject, code) {
+    return (IZ.GAMES || []).filter(function (group) {
+      return group.subject === subject.id && group.cls === code &&
+        group.games.some(function (game) { return game.langs.indexOf(lang) !== -1; });
+    });
+  }
+
+  function gameList(subject, code) {
+    var groups = gameGroups(subject, code);
+    if (!groups.length) return '';
+    return '<h2>' + esc(t('gamesTitle')) + '</h2>' + groups.map(function (group) {
+      return '<h3 class="topic-heading">' + esc(group.topicTitle[lang]) + '</h3><ul class="grid tiles">' +
+        group.games.filter(function (game) { return game.langs.indexOf(lang) !== -1; }).map(function (game) {
+          var url = ['games', subject.id, code, group.topic, lang, game.slug, ''].join('/');
+          return '<li><a class="tile" href="' + url + '">' +
+            '<span class="tile-title">' + esc(game.title[lang]) + '</span>' +
+            '<span class="tile-note">' + esc(IZ.i18n[lang].games.kinds[game.type] || '') + '</span></a></li>';
+        }).join('') + '</ul>';
+    }).join('');
+  }
+
   function classView(subject, code) {
     var name = subject.name[lang];
     var label = classLabel(code);
@@ -202,7 +225,7 @@
       title: name + ', ' + label + ' — IZIZOV EDU',
       html: breadcrumbs([{ text: name, url: href(subject.id) }, { text: label }]) +
         '<h1>' + esc(name) + '. ' + esc(label) + '</h1>' +
-        taskList(subject, code) +
+        taskList(subject, code) + gameList(subject, code) +
         '<p><a class="btn" href="' + href(subject.id) + '">' + esc(t('otherClasses')) + '</a></p>'
     };
   }
