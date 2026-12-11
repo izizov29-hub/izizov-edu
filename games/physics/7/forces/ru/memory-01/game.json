@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "type": "memory",
+  "slug": "memory-01",
+  "lang": "ru",
+  "subject": "physics",
+  "cls": "7",
+  "topic": "forces",
+  "topicTitle": "Взаимодействие тел. Виды сил",
+  "title": "Мемори: виды сил",
+  "lo": [
+    "7.2.2.1 — объяснять явление инерции и приводить примеры",
+    "7.2.2.2 — приводить примеры действия сил из повседневной жизни",
+    "7.2.2.3 — различать и приводить примеры пластических и упругих деформаций",
+    "7.2.2.5 — рассчитывать силу упругости по формуле закона Гука",
+    "7.2.2.6 — описывать трение при скольжении, качении, покое",
+    "7.2.2.7 — приводить примеры полезного и вредного проявления силы трения",
+    "7.2.2.8 — изображать силы графически в заданном масштабе",
+    "7.2.2.9 — графически находить равнодействующую сил, действующих на тело вдоль одной прямой",
+    "7.2.2.10 — различать вес и силу тяжести"
+  ],
+  "goal": "Найти пары: силы, их рисунки, формулы, единицы и приборы.",
+  "constant": "Принято: ускорение свободного падения g = 10 м/с² (10 Н/кг).",
+  "rules": {
+    "levels": [
+      6,
+      8,
+      12
+    ],
+    "level": 6
+  },
+  "images": {
+    "gravity": {
+      "svg": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\" focusable=\"false\"><rect x=\"36\" y=\"14\" width=\"28\" height=\"26\" rx=\"3\" fill=\"#4da3e8\" stroke=\"#0b2a5b\" stroke-width=\"3\"/><circle cx=\"50\" cy=\"27\" r=\"3.5\" fill=\"#0b2a5b\"/><line x1=\"50\" y1=\"27\" x2=\"50\" y2=\"87\" stroke=\"#b3261e\" stroke-width=\"4\" stroke-linecap=\"round\"/><polygon points=\"50,90 54.3,82.1 45.7,82.1\" fill=\"#b3261e\"/></svg>",
+      "alt": "тело и стрелка, направленная вниз от центра тела"
+    },
+    "weight": {
+      "svg": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\" focusable=\"false\"><rect x=\"14\" y=\"62\" width=\"72\" height=\"10\" fill=\"#94a3b8\" stroke=\"#0b2a5b\" stroke-width=\"2.5\"/><rect x=\"36\" y=\"34\" width=\"28\" height=\"28\" rx=\"3\" fill=\"#4da3e8\" stroke=\"#0b2a5b\" stroke-width=\"3\"/><line x1=\"50\" y1=\"72\" x2=\"50\" y2=\"93\" stroke=\"#b3261e\" stroke-width=\"4\" stroke-linecap=\"round\"/><polygon points=\"50,96 54.3,88.1 45.7,88.1\" fill=\"#b3261e\"/></svg>",
+      "alt": "тело на опоре и стрелка вниз от опоры"
+    },
+    "spring": {
+      "svg": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M50 4v12\" stroke=\"#0b2a5b\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M50 16l-14 5 28 8-28 8 28 8-28 8 28 8-14 5\" fill=\"none\" stroke=\"#0b2a5b\" stroke-width=\"3.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><path d=\"M50 74v6\" stroke=\"#0b2a5b\" stroke-width=\"4\"/><rect x=\"36\" y=\"80\" width=\"28\" height=\"16\" rx=\"3\" fill=\"#4da3e8\" stroke=\"#0b2a5b\" stroke-width=\"3\"/></svg>",
+      "alt": "пружина динамометра с грузом"
+    },
+    "friction": {
+      "svg": "<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M6 68h88\" stroke=\"#0b2a5b\" stroke-width=\"3\"/><path d=\"M10 68l-5 8M22 68l-5 8M34 68l-5 8M46 68l-5 8M58 68l-5 8M70 68l-5 8M82 68l-5 8\" stroke=\"#0b2a5b\" stroke-width=\"2\"/><rect x=\"32\" y=\"36\" width=\"40\" height=\"32\" rx=\"3\" fill=\"#4da3e8\" stroke=\"#0b2a5b\" stroke-width=\"3\"/><line x1=\"50\" y1=\"24\" x2=\"87\" y2=\"24\" stroke=\"#17803d\" stroke-width=\"4\" stroke-linecap=\"round\"/><polygon points=\"90,24 82.1,19.7 82.1,28.3\" fill=\"#17803d\"/><line x1=\"32\" y1=\"64\" x2=\"11\" y2=\"64\" stroke=\"#b3261e\" stroke-width=\"4\" stroke-linecap=\"round\"/><polygon points=\"8,64 15.9,68.3 15.9,59.7\" fill=\"#b3261e\"/></svg>",
+      "alt": "тело скользит вправо, стрелка силы трения направлена влево"
+    }
+  },
+  "pairs": [
+    {
+      "a": "сила тяжести",
+      "b": "@gravity"
+    },
+    {
+      "a": "вес тела",
+      "b": "@weight"
+    },
+    {
+      "a": "сила упругости",
+      "b": "@spring"
+    },
+    {
+      "a": "сила трения",
+      "b": "@friction"
+    },
+    {
+      "a": "закон Гука",
+      "b": "$F_{упр} = k \\cdot \\Delta l$"
+    },
+    {
+      "a": "формула силы тяжести",
+      "b": "$F_{тяж} = m \\cdot g$"
+    },
+    {
+      "a": "единица силы в СИ",
+      "b": "ньютон (Н)"
+    },
+    {
+      "a": "прибор для измерения силы",
+      "b": "динамометр"
+    },
+    {
+      "a": "единица жёсткости пружины",
+      "b": "Н/м"
+    },
+    {
+      "a": "вмятина на пластилине",
+      "b": "пластическая деформация"
+    },
+    {
+      "a": "упругая деформация",
+      "b": "форма восстанавливается после снятия нагрузки"
+    },
+    {
+      "a": "принятое значение g",
+      "b": "10 Н/кг"
+    }
+  ]
+}

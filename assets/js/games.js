@@ -23,6 +23,86 @@
 
   IZ.mechanics = IZ.mechanics || {};
 
+  /* ---------- звуковые эффекты ----------
+   * Звуки синтезируются в браузере (Web Audio): файлов и сторонних сервисов нет.
+   * Звук включается и выключается кнопкой; в localStorage хранится только этот выбор интерфейса.
+   * Кнопка показывается механикам с признаком sound: true. */
+
+  var soundOn = true;
+  try { soundOn = localStorage.getItem('iz-games-sound') !== 'off'; } catch (e) { /* не критично */ }
+  var audio = null;
+
+  function audioContext() {
+    if (!audio) {
+      var Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return null;
+      try { audio = new Ctx(); } catch (e) { return null; }
+    }
+    if (audio.state === 'suspended' && audio.resume) audio.resume();
+    return audio;
+  }
+
+  // [частота, начало, длительность, тип волны, громкость]
+  var TUNES = {
+    ok: [[660, 0, 0.12], [880, 0.1, 0.2]],
+    no: [[220, 0, 0.18, 'sawtooth', 0.12], [165, 0.14, 0.28, 'sawtooth', 0.12]],
+    flip: [[520, 0, 0.06, 'triangle', 0.14]],
+    pair: [[523, 0, 0.1], [659, 0.09, 0.1], [784, 0.18, 0.22]],
+    key: [[700, 0, 0.04, 'triangle', 0.1]],
+    time: [[330, 0, 0.16, 'square', 0.08], [330, 0.22, 0.16, 'square', 0.08], [247, 0.44, 0.34, 'square', 0.08]],
+    tick: [[1100, 0, 0.03, 'square', 0.05]],
+    win: [[523, 0, 0.13], [659, 0.13, 0.13], [784, 0.26, 0.13], [1047, 0.39, 0.4]]
+  };
+
+  function sfx(name, extra) {
+    if (!soundOn) return;
+    var c = audioContext();
+    if (!c) return;
+    var notes = TUNES[name];
+    if (name === 'spin') {
+      // Щелчки замедляются вместе с колесом.
+      var duration = extra || 4;
+      var count = 34;
+      notes = [];
+      for (var i = 0; i < count; i++) {
+        var u = i / count;
+        notes.push([800 + (i % 2) * 120, duration * (1 - Math.pow(1 - u, 2.2)), 0.025, 'square', 0.04]);
+      }
+    }
+    if (!notes) return;
+    var now = c.currentTime;
+    notes.forEach(function (n) {
+      try {
+        var osc = c.createOscillator();
+        var gain = c.createGain();
+        var at = now + n[1];
+        var volume = n[4] || 0.15;
+        osc.type = n[3] || 'sine';
+        osc.frequency.value = n[0];
+        gain.gain.setValueAtTime(0.0001, at);
+        gain.gain.exponentialRampToValueAtTime(volume, at + 0.01);
+        gain.gain.exponentialRampToValueAtTime(0.0001, at + n[2]);
+        osc.connect(gain);
+        gain.connect(c.destination);
+        osc.start(at);
+        osc.stop(at + n[2] + 0.05);
+      } catch (e) { /* звук не критичен */ }
+    });
+  }
+
+  function toggleSound() {
+    soundOn = !soundOn;
+    try { localStorage.setItem('iz-games-sound', soundOn ? 'on' : 'off'); } catch (e) { /* не критично */ }
+    syncSound();
+    if (soundOn) sfx('ok');
+  }
+
+  function syncSound() {
+    if (!dom.sound) return;
+    dom.sound.textContent = soundOn ? T().soundOn : T().soundOff;
+    dom.sound.setAttribute('aria-pressed', String(soundOn));
+  }
+
   /* ---------- тексты и формулы ---------- */
 
   function T() { return IZ.i18n[lang].games; }
@@ -164,7 +244,8 @@
     mode: function () { return mode; },
     game: function () { return game; },
     t: t, fill: fill, esc: esc, rich: rich, plain: plain, shuffle: shuffle,
-    say: say, setScore: setScore, resultHtml: resultHtml, refresh: refresh
+    say: say, setScore: setScore, resultHtml: resultHtml, refresh: refresh,
+    sfx: sfx, sound: function () { return soundOn; }
   };
 
   /* ---------- страница ---------- */
@@ -210,6 +291,7 @@
       '</section>' +
       '<section class="g-stage" id="g-stage">' +
         '<div class="g-top"><p class="g-score" id="g-score" role="status"></p><div class="g-tools">' +
+          (mech.sound ? '<button type="button" class="btn g-sound" data-act="sound" id="g-sound" aria-pressed="true"></button>' : '') +
           '<button type="button" class="btn" data-act="restart">' + esc(g.restart) + '</button>' +
           '<button type="button" class="btn" data-act="full" id="g-full">' + esc(g.fullscreen) + '</button>' +
         '</div></div>' +
@@ -226,9 +308,11 @@
       score: document.getElementById('g-score'),
       live: document.getElementById('g-live'),
       full: document.getElementById('g-full'),
+      sound: document.getElementById('g-sound'),
       copied: document.getElementById('g-copied')
     };
     syncFullscreen();
+    syncSound();
     inst.attach(dom.play);
     paintScore();
     inst.render(dom.play);
@@ -309,6 +393,7 @@
     if (d.mode) { setMode(d.mode); return; }
     if (d.act === 'restart') { startGame(); return; }
     if (d.act === 'copy') { copyLink(); return; }
+    if (d.act === 'sound') { toggleSound(); return; }
     if (d.act === 'full') toggleFull();
   });
 

@@ -71,5 +71,35 @@ IZ.GAMES = [
         title: { ru: 'Классификация: термодинамика или электростатика', kz: 'Жіктеу: термодинамика немесе электростатика' } },
       { slug: 'jeopardy-01', type: 'jeopardy', langs: ['ru', 'kz'],
         title: { ru: 'Своя игра: термодинамика и электростатика', kz: 'Өз ойын: термодинамика және электростатика' } }
+    ] },
+  { subject: 'physics', cls: '7', topic: 'density',
+    topicTitle: { ru: 'Плотность вещества', kz: 'Заттың тығыздығы' },
+    games: [
+      { slug: 'wheel-01', type: 'wheel', langs: ['ru', 'kz'],
+        title: { ru: 'Колесо знаний: плотность вещества', kz: 'Білім дөңгелегі: заттың тығыздығы' } },
+      { slug: 'memory-01', type: 'memory', langs: ['ru', 'kz'],
+        title: { ru: 'Мемори: плотность вещества', kz: 'Мемори: заттың тығыздығы' } },
+      { slug: 'crossword-01', type: 'crossword', langs: ['ru', 'kz'],
+        title: { ru: 'Кроссворд: плотность вещества', kz: 'Кроссворд: заттың тығыздығы' } }
+    ] },
+  { subject: 'physics', cls: '7', topic: 'forces',
+    topicTitle: { ru: 'Взаимодействие тел. Виды сил', kz: 'Денелердің әрекеттесуі. Күш түрлері' },
+    games: [
+      { slug: 'wheel-01', type: 'wheel', langs: ['ru', 'kz'],
+        title: { ru: 'Колесо знаний: виды сил', kz: 'Білім дөңгелегі: күш түрлері' } },
+      { slug: 'memory-01', type: 'memory', langs: ['ru', 'kz'],
+        title: { ru: 'Мемори: виды сил', kz: 'Мемори: күш түрлері' } },
+      { slug: 'crossword-01', type: 'crossword', langs: ['ru', 'kz'],
+        title: { ru: 'Кроссворд: виды сил', kz: 'Кроссворд: күш түрлері' } }
+    ] },
+  { subject: 'physics', cls: '7', topic: 'review-q2',
+    topicTitle: { ru: 'Обобщающее повторение II четверти', kz: 'II тоқсан материалын жалпылап қайталау' },
+    games: [
+      { slug: 'wheel-01', type: 'wheel', langs: ['ru', 'kz'],
+        title: { ru: 'Колесо знаний: повторение II четверти', kz: 'Білім дөңгелегі: II тоқсанды қайталау' } },
+      { slug: 'memory-01', type: 'memory', langs: ['ru', 'kz'],
+        title: { ru: 'Мемори: повторение II четверти', kz: 'Мемори: II тоқсанды қайталау' } },
+      { slug: 'crossword-01', type: 'crossword', langs: ['ru', 'kz'],
+        title: { ru: 'Кроссворд: повторение II четверти', kz: 'Кроссворд: II тоқсанды қайталау' } }
     ] }
 ];
