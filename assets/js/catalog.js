@@ -50,7 +50,9 @@ IZ.GAMES = [
       { slug: 'classify-01', type: 'classify', langs: ['ru', 'kz'],
         title: { ru: 'Классификация: скалярные и векторные величины', kz: 'Жіктеу: скалярлық және векторлық шамалар' } },
       { slug: 'jeopardy-01', type: 'jeopardy', langs: ['ru', 'kz'],
-        title: { ru: 'Своя игра: физические величины и измерения', kz: 'Өз ойын: физикалық шамалар және өлшемдер' } }
+        title: { ru: 'Своя игра: физические величины и измерения', kz: 'Өз ойын: физикалық шамалар және өлшемдер' } },
+      { slug: 'pole-01', type: 'pole', langs: ['ru', 'kz'],
+        title: { ru: 'Поле чудес: физические величины и измерения', kz: 'Ғажайып алаңы: физикалық шамалар және өлшеулер' } }
     ] },
   { subject: 'physics', cls: '7', topic: 'interaction',
     topicTitle: { ru: 'Взаимодействие тел', kz: 'Денелердің әрекеттесуі' },
@@ -60,7 +62,9 @@ IZ.GAMES = [
       { slug: 'classify-01', type: 'classify', langs: ['ru', 'kz'],
         title: { ru: 'Классификация: силы вокруг нас', kz: 'Жіктеу: айналамыздағы күштер' } },
       { slug: 'jeopardy-01', type: 'jeopardy', langs: ['ru', 'kz'],
-        title: { ru: 'Своя игра: взаимодействие тел', kz: 'Өз ойын: денелердің әрекеттесуі' } }
+        title: { ru: 'Своя игра: взаимодействие тел', kz: 'Өз ойын: денелердің әрекеттесуі' } },
+      { slug: 'pole-01', type: 'pole', langs: ['ru', 'kz'],
+        title: { ru: 'Поле чудес: взаимодействие тел', kz: 'Ғажайып алаңы: денелердің әрекеттесуі' } }
     ] },
   { subject: 'physics', cls: '8', topic: 'thermo-electrostatics',
     topicTitle: { ru: 'Основы термодинамики и электростатики', kz: 'Термодинамика және электростатика негіздері' },
@@ -80,7 +84,9 @@ IZ.GAMES = [
       { slug: 'memory-01', type: 'memory', langs: ['ru', 'kz'],
         title: { ru: 'Мемори: плотность вещества', kz: 'Мемори: заттың тығыздығы' } },
       { slug: 'crossword-01', type: 'crossword', langs: ['ru', 'kz'],
-        title: { ru: 'Кроссворд: плотность вещества', kz: 'Кроссворд: заттың тығыздығы' } }
+        title: { ru: 'Кроссворд: плотность вещества', kz: 'Кроссворд: заттың тығыздығы' } },
+      { slug: 'pole-01', type: 'pole', langs: ['ru', 'kz'],
+        title: { ru: 'Поле чудес: масса и плотность вещества', kz: 'Ғажайып алаңы: масса және заттың тығыздығы' } }
     ] },
   { subject: 'physics', cls: '7', topic: 'forces',
     topicTitle: { ru: 'Взаимодействие тел. Виды сил', kz: 'Денелердің әрекеттесуі. Күш түрлері' },
@@ -100,6 +106,32 @@ IZ.GAMES = [
       { slug: 'memory-01', type: 'memory', langs: ['ru', 'kz'],
         title: { ru: 'Мемори: повторение II четверти', kz: 'Мемори: II тоқсанды қайталау' } },
       { slug: 'crossword-01', type: 'crossword', langs: ['ru', 'kz'],
-        title: { ru: 'Кроссворд: повторение II четверти', kz: 'Кроссворд: II тоқсанды қайталау' } }
+        title: { ru: 'Кроссворд: повторение II четверти', kz: 'Кроссворд: II тоқсанды қайталау' } },
+      { slug: 'pole-01', type: 'pole', langs: ['ru', 'kz'],
+        title: { ru: 'Поле чудес: повторение II четверти', kz: 'Ғажайып алаңы: II тоқсанды қайталау' } }
+    ] },
+  { subject: 'physics', cls: '7', topic: 'motion',
+    topicTitle: { ru: 'Механическое движение', kz: 'Механикалық қозғалыс' },
+    games: [
+      { slug: 'pole-01', type: 'pole', langs: ['ru', 'kz'],
+        title: { ru: 'Поле чудес: механическое движение', kz: 'Ғажайып алаңы: механикалық қозғалыс' } }
+    ] },
+  { subject: 'physics', cls: '7', topic: 'gravity',
+    topicTitle: { ru: 'Сила тяжести', kz: 'Ауырлық күші' },
+    games: [
+      { slug: 'pole-01', type: 'pole', langs: ['ru', 'kz'],
+        title: { ru: 'Поле чудес: сила тяжести', kz: 'Ғажайып алаңы: ауырлық күші' } }
+    ] },
+  { subject: 'physics', cls: '7', topic: 'elasticity',
+    topicTitle: { ru: 'Сила упругости. Закон Гука', kz: 'Серпімділік күші. Гук заңы' },
+    games: [
+      { slug: 'pole-01', type: 'pole', langs: ['ru', 'kz'],
+        title: { ru: 'Поле чудес: сила упругости. Закон Гука', kz: 'Ғажайып алаңы: серпімділік күші. Гук заңы' } }
+    ] },
+  { subject: 'physics', cls: '7', topic: 'friction',
+    topicTitle: { ru: 'Сила трения', kz: 'Үйкеліс күші' },
+    games: [
+      { slug: 'pole-01', type: 'pole', langs: ['ru', 'kz'],
+        title: { ru: 'Поле чудес: сила трения', kz: 'Ғажайып алаңы: үйкеліс күші' } }
     ] }
 ];
