@@ -183,5 +183,17 @@ IZ.GAMES = [
     games: [
       { slug: 'wheel-01', type: 'wheel', langs: ['ru', 'kz'],
         title: { ru: 'Колесо знаний: работа и мощность', kz: 'Білім дөңгелегі: жұмыс және қуат' } }
+    ] },
+  { subject: 'physics', cls: '7', topic: 'review-q3',
+    topicTitle: { ru: 'Обобщающее повторение III четверти', kz: 'III тоқсанды жалпылай қайталау' },
+    games: [
+      { slug: 'jeopardy-01', type: 'jeopardy', langs: ['ru', 'kz'],
+        title: { ru: 'Своя игра: повторение III четверти', kz: 'Өз ойын: III тоқсанды қайталау' } },
+      { slug: 'memory-01', type: 'memory', langs: ['ru', 'kz'],
+        title: { ru: 'Мемори: давление, работа и мощность', kz: 'Мемори: қысым, жұмыс және қуат' } },
+      { slug: 'crossword-01', type: 'crossword', langs: ['ru', 'kz'],
+        title: { ru: 'Кроссворд: давление, работа и мощность', kz: 'Кроссворд: қысым, жұмыс және қуат' } },
+      { slug: 'pole-01', type: 'pole', langs: ['ru', 'kz'],
+        title: { ru: 'Поле чудес: повторение III четверти', kz: 'Ғажайып алаңы: III тоқсанды қайталау' } }
     ] }
 ];
