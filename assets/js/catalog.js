@@ -133,5 +133,37 @@ IZ.GAMES = [
     games: [
       { slug: 'pole-01', type: 'pole', langs: ['ru', 'kz'],
         title: { ru: 'Поле чудес: сила трения', kz: 'Ғажайып алаңы: үйкеліс күші' } }
+    ] },
+  { subject: 'physics', cls: '7', topic: 'molecular',
+    topicTitle: { ru: 'Молекулярное строение твёрдых тел, жидкостей и газов', kz: 'Қатты денелердің, сұйықтардың және газдардың молекулалық құрылысы' },
+    games: [
+      { slug: 'classify-01', type: 'classify', langs: ['ru', 'kz'],
+        title: { ru: 'Классификация: твёрдые тела, жидкости и газы', kz: 'Жіктеу: қатты денелер, сұйықтар және газдар' } }
+    ] },
+  { subject: 'physics', cls: '7', topic: 'pascal',
+    topicTitle: { ru: 'Давление в жидкостях и газах. Закон Паскаля', kz: 'Сұйықтар мен газдардағы қысым. Паскаль заңы' },
+    games: [
+      { slug: 'match-01', type: 'match', langs: ['ru', 'kz'],
+        title: { ru: 'Найди пару: давление в жидкостях и газах', kz: 'Жұпты тап: сұйықтар мен газдардағы қысым' } }
+    ] },
+  { subject: 'physics', cls: '7', topic: 'atmosphere',
+    topicTitle: { ru: 'Атмосферное давление', kz: 'Атмосфералық қысым' },
+    games: [
+      { slug: 'wheel-01', type: 'wheel', langs: ['ru', 'kz'],
+        title: { ru: 'Колесо знаний: атмосферное давление', kz: 'Білім дөңгелегі: атмосфералық қысым' } }
+    ] },
+  { subject: 'physics', cls: '7', topic: 'manometers',
+    topicTitle: { ru: 'Манометры и насосы', kz: 'Манометрлер және сорғылар' },
+    games: [
+      { slug: 'match-01', type: 'match', langs: ['ru', 'kz'],
+        title: { ru: 'Найди пару: манометры и насосы', kz: 'Жұпты тап: манометрлер және сорғылар' } }
+    ] },
+  { subject: 'physics', cls: '7', topic: 'pressure-review',
+    topicTitle: { ru: 'Обобщение раздела «Давление»', kz: '«Қысым» бөлімін қорытындылау' },
+    games: [
+      { slug: 'jeopardy-01', type: 'jeopardy', langs: ['ru', 'kz'],
+        title: { ru: 'Своя игра: давление', kz: 'Өз ойын: қысым' } },
+      { slug: 'pole-01', type: 'pole', langs: ['ru', 'kz'],
+        title: { ru: 'Поле чудес: давление', kz: 'Ғажайып алаңы: қысым' } }
     ] }
 ];
