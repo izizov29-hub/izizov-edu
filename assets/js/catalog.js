@@ -165,5 +165,23 @@ IZ.GAMES = [
         title: { ru: 'Своя игра: давление', kz: 'Өз ойын: қысым' } },
       { slug: 'pole-01', type: 'pole', langs: ['ru', 'kz'],
         title: { ru: 'Поле чудес: давление', kz: 'Ғажайып алаңы: қысым' } }
+    ] },
+  { subject: 'physics', cls: '7', topic: 'power',
+    topicTitle: { ru: 'Мощность', kz: 'Қуат' },
+    games: [
+      { slug: 'match-01', type: 'match', langs: ['ru', 'kz'],
+        title: { ru: 'Найди пару: мощность', kz: 'Жұпты тап: қуат' } }
+    ] },
+  { subject: 'physics', cls: '7', topic: 'work-comparison',
+    topicTitle: { ru: 'Сравнение работы силы тяжести и силы трения', kz: 'Ауырлық күші мен үйкеліс күші жұмысын салыстыру' },
+    games: [
+      { slug: 'classify-01', type: 'classify', langs: ['ru', 'kz'],
+        title: { ru: 'Классификация: работа силы тяжести и силы трения', kz: 'Жіктеу: ауырлық күші мен үйкеліс күшінің жұмысы' } }
+    ] },
+  { subject: 'physics', cls: '7', topic: 'work-power',
+    topicTitle: { ru: 'Работа и мощность', kz: 'Жұмыс және қуат' },
+    games: [
+      { slug: 'wheel-01', type: 'wheel', langs: ['ru', 'kz'],
+        title: { ru: 'Колесо знаний: работа и мощность', kz: 'Білім дөңгелегі: жұмыс және қуат' } }
     ] }
 ];
