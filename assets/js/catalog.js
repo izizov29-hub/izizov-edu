@@ -204,6 +204,8 @@ IZ.GAMES = [
   { subject: 'physics', cls: '7', topic: 'review-q3',
     topicTitle: { ru: 'Обобщающее повторение III четверти', kz: 'III тоқсанды жалпылай қайталау' },
     games: [
+      { slug: 'millionaire-01', type: 'millionaire', langs: ['ru', 'kz'],
+        title: { ru: 'Физический миллионер', kz: 'Физикалық миллионер' } },
       { slug: 'jeopardy-01', type: 'jeopardy', langs: ['ru', 'kz'],
         title: { ru: 'Своя игра: повторение III четверти', kz: 'Өз ойын: III тоқсанды қайталау' } },
       { slug: 'memory-01', type: 'memory', langs: ['ru', 'kz'],
