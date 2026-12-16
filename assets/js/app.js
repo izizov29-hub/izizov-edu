@@ -225,7 +225,7 @@
       title: name + ', ' + label + ' — IZIZOV EDU',
       html: breadcrumbs([{ text: name, url: href(subject.id) }, { text: label }]) +
         '<h1>' + esc(name) + '. ' + esc(label) + '</h1>' +
-        taskList(subject, code) + gameList(subject, code) +
+        taskList(subject, code) + '<div id="class-games">' + gameList(subject, code) + '</div>' +
         '<p><a class="btn" href="' + href(subject.id) + '">' + esc(t('otherClasses')) + '</a></p>'
     };
   }
@@ -312,4 +312,30 @@
   });
 
   render();
+
+  // Темы из JSON дополняют встроенный каталог, сохраняя прежние ссылки и порядок.
+  fetch('games/catalog.json').then(function (response) {
+    return response.ok ? response.json() : [];
+  }).then(function (groups) {
+    if (!Array.isArray(groups)) return;
+    IZ.GAMES = (IZ.GAMES || []).slice();
+    groups.forEach(function (entry) {
+      var index = IZ.GAMES.findIndex(function (group) {
+        return group.subject === entry.subject && group.cls === entry.cls && group.topic === entry.topic;
+      });
+      if (index === -1) { IZ.GAMES.push(entry); return; }
+      var current = IZ.GAMES[index];
+      var slugs = new Set(current.games.map(function (game) { return game.slug; }));
+      IZ.GAMES[index] = Object.assign({}, current, {
+        games: current.games.concat(entry.games.filter(function (game) { return !slugs.has(game.slug); }))
+      });
+    });
+    var list = document.getElementById('class-games');
+    if (list) {
+      var parts = parseHash();
+      if (LANGS.indexOf(parts[0]) !== -1) parts.shift();
+      var subject = findSubject(parts[0]);
+      if (subject) list.innerHTML = gameList(subject, parts[1]);
+    }
+  }).catch(function () { /* Встроенный каталог уже доступен. */ });
 })();
