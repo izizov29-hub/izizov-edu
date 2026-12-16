@@ -78,7 +78,7 @@ ${
   .join("")}
 <div class="formula">${formula}</div>
 <div class="opts">${m.sweep && !lab ? `<button id="sweep" aria-pressed="${sweep}">${T("Автоизменение", "Автоматты өзгерту")} · ${m.sweep}</button>` : ""}
-<button id="vec" aria-pressed="${vectors}">${T("Стрелки", "Көрсеткілер")}</button><button id="num" aria-pressed="${numbers}">${T("Показания", "Көрсеткіштер")}</button></div></aside></section>
+<button ${n === 32 ? "hidden" : ""} id="vec" aria-pressed="${vectors}">${T("Стрелки", "Көрсеткілер")}</button><button ${lab && !demo ? "hidden" : ""} id="num" aria-pressed="${numbers}">${T("Показания", "Көрсеткіштер")}</button></div></aside></section>
 ${lab && !demo ? '<section id="book"></section>' : ""}
 <section class="notes"><div><h2>${demo ? T("Сценарии показа", "Көрсету үлгілері") : T("Исследуйте", "Зерттеңіз")}</h2>
 ${tasks.map(({ text }, i) => `<article>${text}<button data-preset="${i}">${T("Настроить опыт", "Тәжірибені баптау")} ${i + 1}</button></article>`).join("")}</div>
@@ -124,7 +124,12 @@ ${m.plot ? '<svg id="plot" viewBox="0 0 600 266"></svg>' : ""}</div></section>
       L = data.labels;
     $("#drawing").innerHTML = Scenes7.draw(n, p, time, L, vectors);
     let results = $("#results"),
-      status = m.status ? m.status(p, time, L) : L.states?.split(";")[p.phase];
+      status =
+        n === 42 && !demo
+          ? null
+          : m.status
+            ? m.status(p, time, L)
+            : L.states?.split(";")[p.phase];
     let html =
       (status ? "<strong>" + status + "</strong>" : "") +
       (numbers && (!lab || demo)

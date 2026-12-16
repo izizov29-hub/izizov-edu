@@ -99,6 +99,60 @@ const Physics7 = (() => {
         return L.states.split(";")[this.cycle(p, t).state];
       },
     },
+    40: {
+      controls: { rho, V: [0, 0.002, 0.0001, 0.001, "м³"] },
+      values: ({ rho, V }) => ({ "F₁": 0, "F₂": rho * g * V, Fₐ: rho * g * V }),
+      units: { "F₁": "Н", "F₂": "Н", Fₐ: "Н" },
+      plot: ["V", "Fₐ"],
+      sweep: "V",
+    },
+    41: {
+      controls: {
+        rho,
+        V: [0.0002, 0.0012, 0.0002, 0.0006, "м³"],
+        phase: [0, 1, 1, 0, null],
+      },
+      values: ({ rho, V, phase }) => ({
+        "P₁": 20,
+        "P₂": 20 - rho * g * V,
+        Fₐ: rho * g * V,
+      }),
+      units: { "P₁": "Н", "P₂": "Н", Fₐ: "Н" },
+    },
+    42: {
+      controls: { rho, d: [400, 1600, 50, 600, "кг/м³"] },
+      // Depth of the lower face, in body heights. Drag balances net weight.
+      // Once the upper face reaches the surface, immersion approaches d/rho exponentially.
+      depth({ d, rho }, t = 0) {
+        const diff = (d - rho) / 100;
+        if (diff >= 0) return Math.min(3.5, 2.1 + t * diff);
+        const after = t + 1.1 / diff;
+        return after <= 0
+          ? 2.1 + t * diff
+          : d / rho + (1 - d / rho) * Math.exp((-rho * after) / 100);
+      },
+      values(p, t) {
+        return {
+          Fₜ: p.d * 0.001 * g,
+          Fₐ: p.rho * 0.001 * g * Math.min(1, this.depth(p, t)),
+        };
+      },
+      units: { Fₜ: "Н", Fₐ: "Н" },
+      status(p, t, L) {
+        const y = this.depth(p, t);
+        return L.states.split(";")[
+          p.d === p.rho
+            ? 2
+            : p.d < p.rho
+              ? y - p.d / p.rho < 0.001
+                ? 1
+                : 0
+              : y === 3.5
+                ? 4
+                : 3
+        ];
+      },
+    },
     // MORE
   };
   function defaults(m) {

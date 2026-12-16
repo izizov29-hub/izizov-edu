@@ -193,11 +193,16 @@ const Scenes7 = (() => {
         line(140 + l / 2, 21, 140 + l / 2, 260, ink, 5) +
         line(460 - r / 2, 21, 460 - r / 2, 260, ink, 5) +
         line(140 + l / 2, 260, 460 - r / 2, 260, ink, 5) +
+        many(181, (i) =>
+          line(280, 260 - i * 1.2, 284, 260 - i * 1.2, ink, 0.5),
+        ) +
         many(
           19,
           (i) =>
             line(273, 260 - i * 12, i % 2 ? 286 : 298, 260 - i * 12, ink, 2) +
-            (i % 2 ? "" : txt(330, 266 - i * 12, fmt(i / 100), ink, 17)),
+            (!i || i % 2
+              ? ""
+              : txt(326, (i ? 266 : 253) - i * 12, fmt(i / 100), ink, 17)),
         ) +
         txt(300, 23, "м") +
         line(140 - l / 2, y, 270, y, orange) +
@@ -205,6 +210,7 @@ const Scenes7 = (() => {
         txt(140, y - 10, "h₁") +
         txt(460, z - 10, "h₂") +
         (A ? line(44, 260, 555, 260, teal, 2) : "") +
+        txt(300, 284, "0", ink, 16) +
         txt(300, 330, "p₁ = p₂", teal)
       );
     },
@@ -311,6 +317,76 @@ const Scenes7 = (() => {
               : state === 2
                 ? arrow(179, 225, 215, 225, teal)
                 : "") + arrow(31, state ? 81 : 170, 31, state ? 170 : 81, blue)
+          : "")
+      );
+    },
+    40: ({ V }, v, t, L, A) => {
+      const y = 143 + 105 * (V / 0.002 - 1),
+        f = v["Fₐ"];
+      return (
+        tank(80, 143, 440, 175) +
+        rect(235, y, 130, 105, silver, 5) +
+        rect(235, y + 99, 130, 6, ink) +
+        txt(300, y + 59, "V") +
+        (A && f
+          ? arrow(270, y + 106, 270, y + 86 - f * 2.6, blue) +
+            arrow(330, y + 106, 330, y + 86 - f * 2.6, blue) +
+            arrow(439, 245, 439, 224 - f * 2.6, teal) +
+            txt(469, 201, "Fₐ", teal)
+          : "")
+      );
+    },
+    41: ({ phase, V }, v, t, L, A) => {
+      let reading = v[phase ? "P₂" : "P₁"],
+        y = phase ? 217 : 103,
+        w = 39 * Math.cbrt(V / 0.0002),
+        x = phase ? 396 : 182;
+      let needle = 58 + reading * 10;
+      return (
+        tank(292, 201, 220, 117) +
+        line(129, 19, 468, 19, ink, 7) +
+        line(x, 19, x, 33) +
+        rect(x - 51, 30, 102, 61, ink, 10) +
+        rect(x - 44, 37, 88, 46, "white", 5) +
+        txt(x, 67, fmt(reading) + " Н") +
+        line(x, 91, x, y, ink, 2) +
+        rect(x - w / 2, y, w, w, silver, 6) +
+        rect(x - w / 2, y, w, 6, orange) +
+        rect(32, 36, 40, 249, "white", 5) +
+        many(
+          11,
+          (i) =>
+            line(51, 58 + 20 * i, 69, 58 + 20 * i, ink, 2) +
+            txt(22, 64 + 20 * i, 2 * i, ink, 16),
+        ) +
+        line(52, needle, 102, needle, orange, 4) +
+        txt(53, 24, "Н") +
+        (A
+          ? arrow(
+              x + w / 2 + 20,
+              y + w / 2,
+              x + w / 2 + 20,
+              y + w / 2 - 20 - reading * 2,
+              blue,
+            )
+          : "")
+      );
+    },
+    42: (p, v, t, L, A) => {
+      const y = 87 + Physics7.models[42].depth(p, t) * 64;
+      return (
+        tank(68, 87, 464, 224) +
+        many(23, (i) => dot(80 + i * 20, 309, 3, ink)) +
+        rect(268, y - 64, 64, 64, "#ffb558", 5) +
+        rect(268, y - 10, 64, 10, "#dc782f", 2) +
+        txt(300, y - 27, "m", ink, 20) +
+        rect(83, 14, 152, 49, ink, 8) +
+        txt(159, 46, fmt(p.d * 0.001) + " кг", "white") +
+        (A
+          ? arrow(346, y - 32, 346, y - 32 - 3 * v["Fₐ"], blue) +
+            arrow(253, y - 32, 253, y - 32 + 3 * v["Fₜ"], orange) +
+            txt(385, y - 41, "Fₐ", blue) +
+            txt(214, y - 14, "Fₜ", ink)
           : "")
       );
     },

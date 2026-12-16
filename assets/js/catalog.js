@@ -33,6 +33,9 @@ IZ.TASKS = [/* III • Physics 7 */
   {"subject":"physics","cls":"7","lesson":{"ru":37,"kz":37},"slug":"sim-01","type":"sim","title":{"ru":"Гидравлическая машина","kz":"Гидравликалық машина"},"langs":["ru","kz"]},
   {"subject":"physics","cls":"7","lesson":{"ru":38,"kz":38},"slug":"sim-01","type":"sim","title":{"ru":"Атмосферное давление, измерение атмосферного давления","kz":"Атмосфералық қысым, атмосфералық қысымды өлшеу"},"langs":["ru","kz"]},
   {"subject":"physics","cls":"7","lesson":{"ru":39,"kz":39},"slug":"sim-01","type":"sim","title":{"ru":"Манометры, насосы","kz":"Манометрлер, сорғылар"},"langs":["ru","kz"]},
+  {"subject":"physics","cls":"7","lesson":{"ru":40,"kz":40},"slug":"sim-01","type":"sim","title":{"ru":"Выталкивающая сила","kz":"Кері итеруші күш"},"langs":["ru","kz"]},
+  {"subject":"physics","cls":"7","lesson":{"ru":41,"kz":41},"slug":"lab-01","type":"lab","title":{"ru":"Лабораторная работа №6. «Изучение закона Архимеда»","kz":"№6 зертханалық жұмыс. «Архимед заңын зерттеу»"},"langs":["ru","kz"]},
+  {"subject":"physics","cls":"7","lesson":{"ru":42,"kz":42},"slug":"lab-01","type":"lab","title":{"ru":"Лабораторная работа №7. «Определение условия плавания»","kz":"№7 зертханалық жұмыс. «Жүзу шартын анықтау»"},"langs":["ru","kz"]},
 /* End III */
 
   { subject: 'physics', cls: '7', lesson: { ru: 33, kz: 34 }, slug: 'quiz-01', type: 'quiz',
