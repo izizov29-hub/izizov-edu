@@ -153,6 +153,43 @@ const Physics7 = (() => {
         ];
       },
     },
+    44: {
+      controls: {
+        F: force,
+        s: [0, 10, 0.5, 6, "м"],
+        phase: [0, 2, 1, 0, null],
+      },
+      values: ({ F, s, phase }) => {
+        const x = F * [1, -1, 0][phase];
+        return { Fₓ: x, A: x * s };
+      },
+      units: { Fₓ: "Н", A: "Дж" },
+      plot: ["s", "A"],
+      sweep: "F",
+    },
+    45: {
+      controls: { A: [0, 1000, 20, 600, "Дж"], t: [1, 20, 1, 6, "с"] },
+      values: ({ A, t }) => ({ N: A / t, h: A / 100 }),
+      units: { N: "Вт", h: "м" },
+      plot: ["t", "N"],
+    },
+    47: {
+      controls: {
+        m: [1, 10, 1, 2, "кг"],
+        s: [0, 10, 0.5, 6, "м"],
+        angle: [0, 30, 5, 30, "°"],
+        mu: [0, 1, 0.05, 0.3, ""],
+        phase: [0, 1, 1, 0, null],
+      },
+      values: ({ m, s, angle, mu, phase }) => {
+        const rad = (angle * Math.PI) / 180,
+          h = s * Math.sin(rad) * (phase ? -1 : 1),
+          f = mu * m * g * Math.cos(rad);
+        return { "A₁": m * g * h, "A₂": -f * s, "F₂": f, "h₁−h₂": h };
+      },
+      units: { "A₁": "Дж", "A₂": "Дж", "F₂": "Н", "h₁−h₂": "м" },
+      plot: ["s", "A₁", "A₂"],
+    },
     // MORE
   };
   function defaults(m) {

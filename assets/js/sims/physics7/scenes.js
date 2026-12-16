@@ -56,18 +56,22 @@ const Scenes7 = (() => {
           let x = 135 + j * 30 + b * Math.sin(8 * t + i * 17),
             y = 162 + r * 30 + b * Math.cos(10 * t + i * 11);
           if (phase === 1) {
-            x =
-              90 +
-              420 *
-                zig(
-                  (j + 0.5) / 12 +
-                    (r % 2 ? -1 : 1) * t * (0.05 + r * 0.004) +
-                    0.01 * Math.sin(t * 3 + i),
-                );
-            y = 184 + r * 24 + 6 * Math.sin(t * 3 + i * 8);
+            // Nested paths in the closed sample keep neighbours mobile.
+            const ring = i < 32 ? 0 : i < 52 ? 1 : 2,
+              count = [32, 20, 8][ring],
+              index = i - [0, 32, 52][ring];
+            const a =
+              (2 * Math.PI * index) / count +
+              t * (ring === 1 ? -0.52 : 0.32) +
+              0.01 * Math.sin(t * 3 + i);
+            x = 300 + (208 - ring * 54) * Math.cos(a);
+            y =
+              235 +
+              (56 - ring * 22) * Math.sin(a) +
+              1.5 * Math.sin(t * 3 + i * 8);
           }
           return (
-            dot(x, y, phase ? 10 : 13, i === 31 ? orange : "url(#ball)") +
+            dot(x, y, phase ? 8 : 13, i === 31 ? orange : "url(#ball)") +
             dot(x - 3, y - 4, 3, "#ffffff99")
           );
         })
@@ -87,14 +91,14 @@ const Scenes7 = (() => {
         txt(300, y - 27, "S = " + fmt(S) + " м²", ink, 18) +
         txt(300, 32, "F = " + F + " Н") +
         (A && F
-          ? arrow(300, y - 92 - F * 0.1, 300, y - 73) +
+          ? arrow(300, y - 90 - F * 0.08, 300, y - 73) +
             many(5, (i) => {
               let x = 300 + (w * (i - 2)) / 5;
               return arrow(
                 x,
                 y + 2,
                 x,
-                y + 17 + 32 * Math.sqrt(p / 100000),
+                y + 16 + 23 * Math.sqrt(p / 100000),
                 blue,
                 3,
               );
@@ -111,7 +115,7 @@ const Scenes7 = (() => {
         rect(189, y - 15, 222, 19, ink, 5) +
         rect(285, y - 50, 30, 36, silver) +
         rect(254, y - 54, 92, 8, ink, 4) +
-        txt(390, 35, "F = " + F + " Н") +
+        txt(403, 30, "F = " + F + " Н") +
         (F && A
           ? arrow(300, 12, 300, y - 56) +
             arrow(300, y + 16, 300, 281, blue) +
@@ -167,7 +171,7 @@ const Scenes7 = (() => {
                 r = 46 + p / 3500;
               return arrow(
                 270 + r * x,
-                y + r * z,
+                Math.max(5, Math.min(335, y + r * z)),
                 270 + 27 * x,
                 y + 27 * z,
                 blue,
@@ -178,9 +182,11 @@ const Scenes7 = (() => {
       );
     },
     36: ({ shape, a, b, h }, v, t, L, A) => {
+      const fill = Math.min(t / 0.6, 1);
+      h *= fill;
       const l = shape === 2 ? 150 : 90,
         r = shape === 1 ? 150 : 90;
-      const H = +v["h₂"].toFixed(5),
+      const H = +v["h₂"].toFixed(5) * fill,
         y = 260 - 1200 * h,
         z = 260 - 1200 * H;
       return (
@@ -211,7 +217,8 @@ const Scenes7 = (() => {
         txt(460, z - 10, "h₂") +
         (A ? line(44, 260, 555, 260, teal, 2) : "") +
         txt(300, 284, "0", ink, 16) +
-        txt(300, 330, "p₁ = p₂", teal)
+        txt(167, 327, "p₁ = p₂", teal) +
+        txt(417, 327, "h₂ ≈ " + fmt(+H.toFixed(3)) + " м", blue)
       );
     },
     37: ({ F, a, b }, v, t, L, A) => {
@@ -337,10 +344,11 @@ const Scenes7 = (() => {
       );
     },
     41: ({ phase, V }, v, t, L, A) => {
-      let reading = v[phase ? "P₂" : "P₁"],
-        y = phase ? 217 : 103,
+      const u = phase ? Math.min(1, t / 0.6) : 0;
+      let y = 103 + 114 * Math.max(0, 2 * u - 1),
         w = 39 * Math.cbrt(V / 0.0002),
-        x = phase ? 396 : 182;
+        x = 182 + 214 * Math.min(1, 2 * u);
+      let reading = 20 - v["Fₐ"] * Math.max(0, Math.min(1, (y + w - 201) / w));
       let needle = 58 + reading * 10;
       return (
         tank(292, 201, 220, 117) +
@@ -348,7 +356,7 @@ const Scenes7 = (() => {
         line(x, 19, x, 33) +
         rect(x - 51, 30, 102, 61, ink, 10) +
         rect(x - 44, 37, 88, 46, "white", 5) +
-        txt(x, 67, fmt(reading) + " Н") +
+        txt(x, 67, fmt(+reading.toFixed(1)) + " Н") +
         line(x, 91, x, y, ink, 2) +
         rect(x - w / 2, y, w, w, silver, 6) +
         rect(x - w / 2, y, w, 6, orange) +
@@ -388,6 +396,122 @@ const Scenes7 = (() => {
             txt(385, y - 41, "Fₐ", blue) +
             txt(214, y - 14, "Fₜ", ink)
           : "")
+      );
+    },
+    44: ({ F, s, phase }, v, t, L, A) => {
+      let d = Math.min(s, t % (s + 0.9)),
+        x = 100 + 40 * d,
+        k = F ? 22 + 0.58 * F : 0;
+      return (
+        line(38, 214, 562, 214, ink, 6) +
+        many(
+          11,
+          (i) =>
+            line(100 + i * 40, 221, 100 + i * 40, 233, ink, 2) +
+            txt(100 + i * 40, 255, i, ink, 17),
+        ) +
+        rect(x - 37, 140, 74, 55, silver, 6) +
+        dot(x - 22, 199, 13, ink) +
+        dot(x + 22, 199, 13, ink) +
+        dot(x - 22, 199, 5, "white") +
+        dot(x + 22, 199, 5, "white") +
+        (A
+          ? arrow(
+              x,
+              166,
+              x + [1, -1, 0][phase] * k,
+              166 - (phase === 2 ? k : 0),
+              orange,
+            ) + arrow(100, 280, 100 + s * 40, 280, blue)
+          : "") +
+        txt(300, 318, "s = " + fmt(s) + " м", blue) +
+        txt(300, 42, "A(t) = " + fmt(+(v["Fₓ"] * d).toFixed(1)) + " Дж") +
+        line(100 + s * 40, 207, 100 + s * 40, 236, orange)
+      );
+    },
+    45: ({ A, t }, { N, h }, time, L, show) => {
+      let elapsed = Math.min(t, time % (t + 1)),
+        height = (h * elapsed) / t,
+        y = 277 - height * 21;
+      return (
+        line(155, 32, 155, 304, ink, 7) +
+        line(155, 32, 334, 32, ink, 7) +
+        dot(283, 32, 22, ink) +
+        dot(283, 32, 15, silver) +
+        line(284, 41, 284, y - 22) +
+        rect(234, y - 22, 100, 44, orange, 5) +
+        txt(284, y + 7, "100 Н", "white") +
+        many(
+          11,
+          (i) =>
+            line(154, 277 - i * 21, 171, 277 - i * 21, ink, 2) +
+            txt(121, 283 - i * 21, i, ink, 17),
+        ) +
+        txt(120, 36, "м") +
+        line(176, 277 - h * 21, 220, 277 - h * 21, blue) +
+        line(88, 304, 364, 304, ink, 6) +
+        dot(468, 133, 68, ink) +
+        dot(468, 133, 62, "white") +
+        many(12, (i) =>
+          dot(
+            468 + 53 * Math.cos((i * Math.PI) / 6),
+            133 + 53 * Math.sin((i * Math.PI) / 6),
+            3,
+            ink,
+          ),
+        ) +
+        line(
+          468,
+          133,
+          468 + 48 * Math.sin((elapsed * 2 * Math.PI) / t),
+          133 - 48 * Math.cos((elapsed * 2 * Math.PI) / t),
+          orange,
+          5,
+        ) +
+        txt(468, 241, fmt(+elapsed.toFixed(1)) + " с") +
+        txt(468, 274, fmt(+(N * elapsed).toFixed(1)) + " Дж", blue) +
+        (show && A ? arrow(356, y + 18, 356, y - 46, blue) : "")
+      );
+    },
+    47: ({ m, angle, s, phase, mu }, v, t, L, A) => {
+      const rad = (angle * Math.PI) / 180,
+        c = Math.cos(rad),
+        q = Math.sin(rad),
+        len = s * 39,
+        d = 39 * Math.min(s, t % (s + 0.9)),
+        a = phase ? len - d : d;
+      const X = 90 + a * c + 22 * q,
+        Y = 99 + a * q - 22 * c,
+        k = (phase ? 1 : -1) * (mu ? 18 + 0.54 * v["F₂"] : 0);
+      return (
+        line(90, 99, 90 + 390 * c, 99 + 390 * q, ink, 7) +
+        many(11, (i) =>
+          line(
+            90 + i * 39 * c,
+            99 + i * 39 * q,
+            90 + i * 39 * c - 8 * q,
+            99 + i * 39 * q + 8 * c,
+            ink,
+            2,
+          ),
+        ) +
+        `<g transform="translate(${X} ${Y}) rotate(${angle})">${rect(-30, -20, 60, 40, silver, 5)}</g>` +
+        (A
+          ? arrow(X, Y, X, Y + 18 + m * 4, blue) +
+            arrow(X, Y, X + k * c, Y + k * q, orange) +
+            arrow(
+              90 + (phase ? len : 0) * c - 16 * q,
+              99 + (phase ? len : 0) * q + 16 * c,
+              90 + (phase ? 0 : len) * c - 16 * q,
+              99 + (phase ? 0 : len) * q + 16 * c,
+              teal,
+              3,
+            )
+          : "") +
+        txt(143, 28, "F₁ = " + 10 * m + " Н", blue) +
+        txt(430, 28, "F₂ = " + fmt(+v["F₂"].toFixed(2)) + " Н", orange) +
+        txt(120, 287, "s = " + fmt(s) + " м", teal) +
+        txt(120, 318, "α = " + angle + "°")
       );
     },
     // MORE

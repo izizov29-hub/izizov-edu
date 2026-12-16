@@ -77,8 +77,8 @@ ${
   )
   .join("")}
 <div class="formula">${formula}</div>
-<div class="opts">${m.sweep && !lab ? `<button id="sweep" aria-pressed="${sweep}">${T("Автоизменение", "Автоматты өзгерту")} · ${m.sweep}</button>` : ""}
-<button ${n === 32 ? "hidden" : ""} id="vec" aria-pressed="${vectors}">${T("Стрелки", "Көрсеткілер")}</button><button ${lab && !demo ? "hidden" : ""} id="num" aria-pressed="${numbers}">${T("Показания", "Көрсеткіштер")}</button></div></aside></section>
+<div class="opts">${m.sweep && !lab ? `<button id="sweep" aria-pressed="${sweep}">${T("Автоизменение", "Автоматты өзгерту")} · ${m.sweep === "dp" ? "Δp" : m.sweep}</button>` : ""}
+<button ${n === 32 ? "hidden" : ""} id="vec" aria-pressed="${vectors}">${n === 36 ? T("Линия отсчёта", "Санақ сызығы") : T("Стрелки", "Көрсеткілер")}</button><button ${lab && !demo ? "hidden" : ""} id="num" aria-pressed="${numbers}">${T("Показания", "Көрсеткіштер")}</button></div></aside></section>
 ${lab && !demo ? '<section id="book"></section>' : ""}
 <section class="notes"><div><h2>${demo ? T("Сценарии показа", "Көрсету үлгілері") : T("Исследуйте", "Зерттеңіз")}</h2>
 ${tasks.map(({ text }, i) => `<article>${text}<button data-preset="${i}">${T("Настроить опыт", "Тәжірибені баптау")} ${i + 1}</button></article>`).join("")}</div>
@@ -86,6 +86,7 @@ ${tasks.map(({ text }, i) => `<article>${text}<button data-preset="${i}">${T("Н
 ${m.plot ? '<svg id="plot" viewBox="0 0 600 266"></svg>' : ""}</div></section>
 <details><summary>${T("Цели обучения и управление", "Оқу мақсаттары және басқару")}</summary>${objectives.map((s) => "<p>" + s + "</p>").join("")}<p>${T("Выберите опыт. Меняйте по одному параметру и сравнивайте показания. Кнопка паузы останавливает время. Сброс возвращает начальные условия.", "Тәжірибені таңдаңыз. Бір параметрді өзгертіп, көрсеткіштерді салыстырыңыз. Кідірту уақытты тоқтатады. Қалпына келтіру бастапқы шарттарды қайтарады.")}</p></details>
 <footer>${T("Учитель: Изизов Я.", "Мұғалім: Изизов Я.")}</footer>`;
+    fullText();
     if (lab && !demo) book.mount($("#book"));
     sync();
   }
@@ -103,7 +104,7 @@ ${m.plot ? '<svg id="plot" viewBox="0 0 600 266"></svg>' : ""}</div></section>
       : T("▶ Запуск", "▶ Іске қосу");
     if (m.plot) {
       const [x, ...ys] = m.plot,
-        [a, b, , , ,] = m.controls[x];
+        [a, b] = m.controls[x];
       const curves = ys.map((y) =>
         Array.from({ length: 101 }, (_, i) => {
           let u = a + ((b - a) * i) / 100;
@@ -130,16 +131,29 @@ ${m.plot ? '<svg id="plot" viewBox="0 0 600 266"></svg>' : ""}</div></section>
           : m.status
             ? m.status(p, time, L)
             : L.states?.split(";")[p.phase];
+    if (n === 41 && p.phase && time < 0.6) status = T("Погружение…", "Батыру…");
+    if (n === 36 && time < 0.6) status = T("Заполнение…", "Толтыру…");
     let html =
       (status ? "<strong>" + status + "</strong>" : "") +
-      (numbers && (!lab || demo)
+      (numbers && (!lab || demo) && !([36, 41].includes(n) && time < 0.6)
         ? Object.entries(v)
-            .map(([k, x]) => `<strong>${k} = ${fmt(x)} ${m.units[k]}</strong>`)
+            .map(
+              ([k, x]) =>
+                `<strong>${k} = ${fmt(Math.abs(x) > 1 ? +x.toFixed(2) : x)} ${m.units[k]}</strong>`,
+            )
             .join("")
         : "");
     if (results.innerHTML !== html) results.innerHTML = html;
     results.hidden = !html;
   }
+  function fullText() {
+    $("#full").textContent =
+      "⛶  " +
+      (document.fullscreenElement || document.body.classList.contains("wide")
+        ? T("Выйти из полного экрана", "Толық экраннан шығу")
+        : T("Полный экран", "Толық экран"));
+  }
+  document.addEventListener("fullscreenchange", fullText);
   function stopSweep() {
     sweep = false;
     $("#sweep")?.setAttribute("aria-pressed", "false");
@@ -149,7 +163,7 @@ ${m.plot ? '<svg id="plot" viewBox="0 0 600 266"></svg>' : ""}</div></section>
     if (!k) return;
     stopSweep();
     p[k] = +e.target.value;
-    time = 0;
+    time = !playing && (n === 36 || n === 41) ? 1 : 0;
     sync();
   };
   root.onchange = (e) => {
@@ -193,6 +207,7 @@ ${m.plot ? '<svg id="plot" viewBox="0 0 600 266"></svg>' : ""}</div></section>
         } catch {
           document.body.classList.toggle("wide");
         }
+        fullText();
         break;
       case "reset":
         p = Physics7.defaults(m);
@@ -230,6 +245,11 @@ ${m.plot ? '<svg id="plot" viewBox="0 0 600 266"></svg>' : ""}</div></section>
     last = now;
     if (playing && !document.hidden) {
       time += delta;
+      // Equilibrium diagrams only change when a setting changes or the automatic sweep runs.
+      const moving =
+        [32, 37, 39, 42, 44, 45, 47].includes(n) ||
+        (n === 34 && p.phase === 1) ||
+        ([36, 41].includes(n) && time - delta < 0.6);
       if (sweep) {
         phase += delta;
         let k = m.sweep,
@@ -242,8 +262,8 @@ ${m.plot ? '<svg id="plot" viewBox="0 0 600 266"></svg>' : ""}</div></section>
         if (p[k] !== value) {
           p[k] = value;
           sync();
-        } else draw();
-      } else draw();
+        } else if (moving) draw();
+      } else if (moving) draw();
     }
     requestAnimationFrame(frame);
   }

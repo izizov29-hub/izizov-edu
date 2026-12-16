@@ -335,3 +335,27 @@ button:disabled {
     padding: 2px;
   }
 }
+.wide main {
+  position: fixed;
+  inset: 0;
+  overflow-y: auto;
+  background: white;
+  padding: 0 2%;
+  width: 100%;
+  max-width: none;
+}
+#book label select {
+  white-space: normal;
+  height: auto;
+}
+@media (max-width: 580px) {
+  #book label select {
+    font-size: 0.94rem;
+  }
+  #book label select[data-answer] {
+    text-overflow: ellipsis;
+  }
+  #book label select[data-answer] option {
+    white-space: normal;
+  }
+}

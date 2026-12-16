@@ -36,6 +36,9 @@ IZ.TASKS = [/* III • Physics 7 */
   {"subject":"physics","cls":"7","lesson":{"ru":40,"kz":40},"slug":"sim-01","type":"sim","title":{"ru":"Выталкивающая сила","kz":"Кері итеруші күш"},"langs":["ru","kz"]},
   {"subject":"physics","cls":"7","lesson":{"ru":41,"kz":41},"slug":"lab-01","type":"lab","title":{"ru":"Лабораторная работа №6. «Изучение закона Архимеда»","kz":"№6 зертханалық жұмыс. «Архимед заңын зерттеу»"},"langs":["ru","kz"]},
   {"subject":"physics","cls":"7","lesson":{"ru":42,"kz":42},"slug":"lab-01","type":"lab","title":{"ru":"Лабораторная работа №7. «Определение условия плавания»","kz":"№7 зертханалық жұмыс. «Жүзу шартын анықтау»"},"langs":["ru","kz"]},
+  {"subject":"physics","cls":"7","lesson":{"ru":44,"kz":44},"slug":"sim-01","type":"sim","title":{"ru":"Механическая работа","kz":"Механикалық жұмыс"},"langs":["ru","kz"]},
+  {"subject":"physics","cls":"7","lesson":{"ru":45,"kz":45},"slug":"sim-01","type":"sim","title":{"ru":"Мощность","kz":"Қуат"},"langs":["ru","kz"]},
+  {"subject":"physics","cls":"7","lesson":{"ru":47,"kz":47},"slug":"sim-01","type":"sim","title":{"ru":"Сравнение работы силы тяжести и силы трения","kz":"Ауырлық күші мен үйкеліс күшінің жұмыстарын салыстыру"},"langs":["ru","kz"]},
 /* End III */
 
   { subject: 'physics', cls: '7', lesson: { ru: 33, kz: 34 }, slug: 'quiz-01', type: 'quiz',
