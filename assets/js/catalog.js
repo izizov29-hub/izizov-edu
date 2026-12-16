@@ -24,7 +24,11 @@ IZ.subjects = [
  * Папка задания: tasks/physics/10-emn/lesson-029/<язык>/quiz-01/
  * Если номера по КТП (ru) и КТЖ (kz) различаются: lesson: { ru: 24, kz: 25 }
  */
-IZ.TASKS = [
+IZ.TASKS = [/* III • Physics 7 */
+  {"subject":"physics","cls":"7","lesson":{"ru":32,"kz":32},"slug":"sim-01","type":"sim","title":{"ru":"Молекулярное строение твёрдых тел, жидкостей и газов","kz":"Қатты денелердің, сұйықтар мен газдардың молекулалық құрылысы"},"langs":["ru","kz"]},
+  {"subject":"physics","cls":"7","lesson":{"ru":33,"kz":33},"slug":"sim-01","type":"sim","title":{"ru":"Давление твёрдых тел","kz":"Қатты денелердің қысымы"},"langs":["ru","kz"]},
+  {"subject":"physics","cls":"7","lesson":{"ru":34,"kz":34},"slug":"sim-01","type":"sim","title":{"ru":"Давление в жидкостях и газах, закон Паскаля","kz":"Сұйықтар мен газдардағы қысым, Паскаль заңы"},"langs":["ru","kz"]},
+/* End III */
 
   { subject: 'physics', cls: '7', lesson: { ru: 33, kz: 34 }, slug: 'quiz-01', type: 'quiz',
     title: { ru: 'Давление твёрдых тел', kz: 'Қатты денелердің қысымы' }, langs: ['ru', 'kz'] },
