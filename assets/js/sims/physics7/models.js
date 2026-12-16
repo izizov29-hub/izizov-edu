@@ -71,6 +71,34 @@ const Physics7 = (() => {
       plot: ["F", "F₂"],
       sweep: "F",
     },
+    38: {
+      controls: { z: [0, 8000, 100, 1000, "м"] },
+      values: ({ z }) => {
+        const p = 101325 * Math.exp(-z / 8400);
+        return { p: Math.round(p), h: p / (13600 * 9.81) };
+      },
+      units: { p: "Па", h: "м" },
+      plot: ["z", "p"],
+      sweep: "z",
+    },
+    39: {
+      controls: { dp: [0, 6000, 100, 3000, "Па"], rho },
+      values: ({ dp, rho }) => ({ Δh: dp / (rho * g), p: 100000 + dp }),
+      units: { Δh: "м", p: "Па" },
+      plot: ["dp", "Δh"],
+      sweep: "dp",
+      cycle({ dp }, t) {
+        let u = t % 4,
+          volume = (1 - Math.cos((u * Math.PI) / 2)) / 2;
+        return {
+          volume,
+          state: u < 2 ? 0 : volume > 100000 / (100000 + dp) ? 1 : 2,
+        };
+      },
+      status(p, t, L) {
+        return L.states.split(";")[this.cycle(p, t).state];
+      },
+    },
     // MORE
   };
   function defaults(m) {

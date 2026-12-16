@@ -112,14 +112,9 @@ ${m.plot ? '<svg id="plot" viewBox="0 0 600 266"></svg>' : ""}</div></section>
       );
       $("#plot").innerHTML = Scenes7.chart(
         curves,
-        x + " · " + m.controls[x][4],
+        (x === "dp" ? "Δp" : x) + " · " + m.controls[x][4],
         ys.join(" / ") + " · " + m.units[ys[0]],
-        ys.map((y, i) => [
-          p[x],
-          i
-            ? curves[i][Math.round((100 * (p[x] - a)) / (b - a))][1]
-            : m.values(p, time)[y],
-        ]),
+        ys.map((y) => [p[x], m.values(p, time)[y]]),
       );
     }
     draw();

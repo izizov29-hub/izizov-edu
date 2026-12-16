@@ -242,6 +242,78 @@ const Scenes7 = (() => {
         txt(290, 295, "p = " + fmt(F / a) + " Па", ink, 18)
       );
     },
+    38: ({ z }, { p, h }, t, L, A) => {
+      const y = 274 - h * 300;
+      return (
+        '<path d="M0 310L116 125L157 156L252 35L364 310Z" fill="#c6dfec"/><path d="M189 116L252 35L300 153L251 116L234 130Z" fill="#fff"/><path d="M0 310L112 205L269 310Z" fill="#78afba"/>' +
+        line(60, 293, 235, 45, ink, 2) +
+        dot(60 + (175 * z) / 8000, 293 - (248 * z) / 8000, 10, orange) +
+        txt(106, 56, fmt(z) + " м") +
+        rect(397, 21, 53, 274, ink, 14) +
+        rect(402, 27, 43, 260, "#fff", 10) +
+        rect(402, y, 43, 305 - y, silver) +
+        rect(348, 274, 151, 40, silver) +
+        line(348, 257, 348, 314) +
+        line(499, 257, 499, 314) +
+        line(348, 314, 499, 314) +
+        many(
+          9,
+          (i) =>
+            line(450, 274 - 30 * i, 466, 274 - 30 * i, ink, 2) +
+            txt(535, 280 - 30 * i, fmt(i / 10) + " м", ink, 18),
+        ) +
+        line(392, y, 466, y, orange) +
+        txt(346, 102, "Hg") +
+        (A
+          ? arrow(372, 212, 372, 272, blue) + arrow(475, 212, 475, 272, blue)
+          : "")
+      );
+    },
+    39: (p, v, t, L, A) => {
+      const { volume, state } = Physics7.models[39].cycle(p, t);
+      let y = 246 - 155 * volume,
+        l = 175 + 103 * v["Δh"],
+        r = 350 - l;
+      return (
+        rect(62, y, 104, 254 - y, "#bcdef9") +
+        line(60, 75, 60, 260, ink, 5) +
+        line(168, 75, 168, 260, ink, 5) +
+        line(60, 260, 168, 260, ink, 5) +
+        rect(59, y - 10, 110, 14, ink, 3) +
+        rect(105, y - 73, 18, 64, silver) +
+        rect(76, y - 78, 76, 10, ink, 4) +
+        line(17, 250, 60, 250) +
+        line(168, 250, 225, 250) +
+        rect(219, 143, 111, 138, ink, 26) +
+        rect(225, 149, 99, 126, "#ccedff", 21) +
+        txt(275, 220, "p") +
+        line(273, 145, 273, 49) +
+        line(273, 49, 392, 49) +
+        line(392, 49, 392, l) +
+        txt(540, 36, "p₀") +
+        line(392, l, 392, 297, blue, 22) +
+        line(539, r, 539, 297, blue, 22) +
+        line(392, 297, 539, 297, blue, 22) +
+        [381, 403, 528, 550]
+          .map((x, i) => line(x, 55, x, i === 1 || i === 2 ? 286 : 308))
+          .join("") +
+        line(381, 308, 550, 308) +
+        line(403, 286, 528, 286) +
+        dot(60, 250, 10, state === 0 ? teal : orange) +
+        dot(168, 250, 10, state === 2 ? teal : orange) +
+        line(403, l, 481, l, orange, 2) +
+        line(447, r, 528, r, orange, 2) +
+        line(464, r, 464, l, orange, 2) +
+        txt(467, 329, "Δh = " + fmt(v["Δh"]) + " м", ink, 18) +
+        (A
+          ? (state === 0
+              ? arrow(13, 225, 52, 225, teal)
+              : state === 2
+                ? arrow(179, 225, 215, 225, teal)
+                : "") + arrow(31, state ? 81 : 170, 31, state ? 170 : 81, blue)
+          : "")
+      );
+    },
     // MORE
   };
   const defs = `<defs><linearGradient id="water" x2="0" y2="1"><stop stop-color="#a6edff"/><stop offset="1" stop-color="#42b2ed"/></linearGradient><linearGradient id="steel"><stop stop-color="#91b0c9"/><stop offset=".35" stop-color="#eef7fe"/><stop offset="1" stop-color="#94b6d2"/></linearGradient><radialGradient id="ball" cx=".3" cy=".3" r=".7"><stop stop-color="#75d9ff"/><stop offset="1" stop-color="#036bc2"/></radialGradient></defs>`;
