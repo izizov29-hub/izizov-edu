@@ -135,6 +135,113 @@ const Scenes7 = (() => {
         (phase ? "" : txt(482, 260, "h = " + fmt(h) + " м"))
       );
     },
+    35: ({ rho, h }, { p }, t, L, A) => {
+      let y = 56 + h * 23;
+      return (
+        tank(84, 56, 350, 257) +
+        many(
+          11,
+          (i) =>
+            line(85, 56 + 23 * i, 101, 56 + 23 * i) +
+            txt(61, 62 + i * 23, i, ink, 16),
+        ) +
+        txt(57, 33, "м") +
+        line(270, 10, 270, y) +
+        dot(270, y, 25, ink) +
+        dot(270, y, 20, "#fff") +
+        line(
+          270,
+          y,
+          270 - 15 * Math.cos((p / 140000) * Math.PI),
+          y - 15 * Math.sin((p / 140000) * Math.PI),
+          orange,
+        ) +
+        dot(270, y, 4, ink) +
+        txt(507, 143, "p", blue) +
+        txt(507, 175, fmt(p) + " Па", ink, 19) +
+        (A && h
+          ? many(4, (i) => {
+              let a = (i * Math.PI) / 2,
+                x = Math.cos(a),
+                z = Math.sin(a),
+                r = 46 + p / 3500;
+              return arrow(
+                270 + r * x,
+                y + r * z,
+                270 + 27 * x,
+                y + 27 * z,
+                blue,
+                3,
+              );
+            })
+          : "")
+      );
+    },
+    36: ({ shape, a, b, h }, v, t, L, A) => {
+      const l = shape === 2 ? 150 : 90,
+        r = shape === 1 ? 150 : 90;
+      const H = +v["h₂"].toFixed(5),
+        y = 260 - 1200 * h,
+        z = 260 - 1200 * H;
+      return (
+        rect(140 - l / 2, 260, 320 + (r + l) / 2, 39, water) +
+        rect(140 - l / 2, y, l, 260 - y, a === b ? water : "#ffcf74") +
+        rect(460 - r / 2, z, r, 260 - z, water) +
+        line(140 - l / 2, 21, 140 - l / 2, 300, ink, 5) +
+        line(460 + r / 2, 21, 460 + r / 2, 300, ink, 5) +
+        line(140 - l / 2, 300, 460 + r / 2, 300, ink, 5) +
+        line(140 + l / 2, 21, 140 + l / 2, 260, ink, 5) +
+        line(460 - r / 2, 21, 460 - r / 2, 260, ink, 5) +
+        line(140 + l / 2, 260, 460 - r / 2, 260, ink, 5) +
+        many(
+          19,
+          (i) =>
+            line(273, 260 - i * 12, i % 2 ? 286 : 298, 260 - i * 12, ink, 2) +
+            (i % 2 ? "" : txt(330, 266 - i * 12, fmt(i / 100), ink, 17)),
+        ) +
+        txt(300, 23, "м") +
+        line(140 - l / 2, y, 270, y, orange) +
+        line(350, z, 460 + r / 2, z, blue) +
+        txt(140, y - 10, "h₁") +
+        txt(460, z - 10, "h₂") +
+        (A ? line(44, 260, 555, 260, teal, 2) : "") +
+        txt(300, 330, "p₁ = p₂", teal)
+      );
+    },
+    37: ({ F, a, b }, v, t, L, A) => {
+      let w = 800 * Math.sqrt(a),
+        W = 800 * Math.sqrt(b),
+        s = F ? zig(t * 0.55) : 0,
+        y = 149 + s * 76,
+        z = 149 - (s * 76 * a) / b;
+      // Schematic section widths reflect area by square root. Piston displacement is inversely proportional to area.
+      return (
+        rect(140 - w / 2, 263, 305 + (w + W) / 2, 44, water) +
+        line(140 - w / 2, 308, 445 + W / 2, 308) +
+        line(140 + w / 2, 263, 445 - W / 2, 263) +
+        [
+          [140, w, y],
+          [445, W, z],
+        ]
+          .map(
+            ([x, d, k], i) =>
+              rect(x - d / 2, k, d, 264 - k, water) +
+              line(x - d / 2, 69, x - d / 2, i ? 263 : 308) +
+              line(x + d / 2, 69, x + d / 2, i ? 308 : 263) +
+              rect(x - d / 2, k - 8, d, 16, ink, 3) +
+              rect(x - 11, k - 43, 22, 36, silver) +
+              rect(x - d / 2, k - 51, d, 10, ink, 3) +
+              txt(x, k + 31, i ? "S₂" : "S₁", ink, 19),
+          )
+          .join("") +
+        (A && F
+          ? arrow(140, y - 107, 140, y - 54) + arrow(445, z - 52, 445, 9, teal)
+          : "") +
+        txt(212, 31, "F₁") +
+        txt(510, 33, "F₂", teal) +
+        txt(290, 295, "p = " + fmt(F / a) + " Па", ink, 18)
+      );
+    },
     // MORE
   };
   const defs = `<defs><linearGradient id="water" x2="0" y2="1"><stop stop-color="#a6edff"/><stop offset="1" stop-color="#42b2ed"/></linearGradient><linearGradient id="steel"><stop stop-color="#91b0c9"/><stop offset=".35" stop-color="#eef7fe"/><stop offset="1" stop-color="#94b6d2"/></linearGradient><radialGradient id="ball" cx=".3" cy=".3" r=".7"><stop stop-color="#75d9ff"/><stop offset="1" stop-color="#036bc2"/></radialGradient></defs>`;

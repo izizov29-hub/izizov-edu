@@ -260,3 +260,78 @@ summary {
     font-size: 1.04em;
   }
 }
+#book {
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 16px 0;
+}
+td,
+th {
+  padding: 6px 4px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+td[colspan],
+th {
+  background: var(--blue-soft);
+}
+td input,
+td select {
+  width: 100%;
+  min-width: 0;
+  padding: 6px;
+}
+td:first-child:not([colspan]) {
+  width: 26px;
+}
+td:last-child:not([colspan]) {
+  width: 50px;
+}
+.wrong {
+  background: #fff0ee;
+  border-color: #c44420;
+}
+.right {
+  background: #daffea;
+  border-color: #008878;
+}
+#score {
+  color: var(--navy);
+}
+button:disabled {
+  opacity: 0.65;
+  cursor: default;
+}
+#graph {
+  max-width: 640px;
+}
+@media (max-width: 580px) {
+  td,
+  th {
+    padding: 3px 1px;
+    font-size: 0.86rem;
+  }
+  table {
+    table-layout: fixed;
+  }
+  th:first-child {
+    width: 18px;
+  }
+  th:last-child {
+    width: 45px;
+  }
+  td button {
+    padding: 4px 12px;
+  }
+  td select {
+    padding: 1px;
+    font-size: 0.8rem;
+  }
+  td input {
+    padding: 2px;
+  }
+}
