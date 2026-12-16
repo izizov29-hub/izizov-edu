@@ -25,6 +25,17 @@ IZ.subjects = [
  * Если номера по КТП (ru) и КТЖ (kz) различаются: lesson: { ru: 24, kz: 25 }
  */
 IZ.TASKS = [
+
+  { subject: 'physics', cls: '7', lesson: { ru: 33, kz: 34 }, slug: 'quiz-01', type: 'quiz',
+    title: { ru: 'Давление твёрдых тел', kz: 'Қатты денелердің қысымы' }, langs: ['ru', 'kz'] },
+  { subject: 'physics', cls: '7', lesson: { ru: 35, kz: 36 }, slug: 'quiz-01', type: 'quiz',
+    title: { ru: 'Гидростатическое давление', kz: 'Гидростатикалық қысым' }, langs: ['ru', 'kz'] },
+  { subject: 'physics', cls: '7', lesson: { ru: 37, kz: 38 }, slug: 'quiz-01', type: 'quiz',
+    title: { ru: 'Гидравлическая машина', kz: 'Гидравликалық машина' }, langs: ['ru', 'kz'] },
+  { subject: 'physics', cls: '7', lesson: { ru: 41, kz: 42 }, slug: 'quiz-01', type: 'quiz',
+    title: { ru: 'Закон Архимеда', kz: 'Архимед заңы' }, langs: ['ru', 'kz'] },
+  { subject: 'physics', cls: '7', lesson: { ru: 43, kz: 44 }, slug: 'quiz-01', type: 'quiz',
+    title: { ru: 'Обобщение раздела «Давление»', kz: '«Қысым» бөлімін қайталау' }, langs: ['ru', 'kz'] },
   { subject: 'physics', cls: '7', lesson: { ru: 24, kz: 25 }, slug: 'quiz-01', type: 'quiz',
     title: { ru: 'Деформация. Сила упругости. Закон Гука', kz: 'Деформация. Серпімділік күші. Гук заңы' },
     langs: ['ru', 'kz'] },
